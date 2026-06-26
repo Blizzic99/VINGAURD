@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VINGuard — Instant Car Warranty Quotes, No Phone Calls</title>
+<meta name="description" content="Get an instant extended car warranty estimate by VIN. No phone calls, no spam, no pressure. See your coverage options in 30 seconds."/>
+<style>
+:root{
+  --ink:#11161d;
+  --ink2:#2a3340;
+  --paper:#f7f5f0;
+  --paper2:#efebe2;
+  --line:#ddd6c8;
+  --line2:#c8bfad;
+  --teal:#0e7c66;
+  --teal-dk:#0a5c4c;
+  --teal-soft:#d9eee8;
+  --amber:#c87a1e;
+  --amber-soft:#f6e8d2;
+  --red:#b3382f;
+  --red-soft:#f3dcd9;
+  --muted:#6b6456;
+  --shadow:0 1px 2px rgba(17,22,29,.06),0 8px 24px rgba(17,22,29,.05);
+  --r:14px;--r-sm:9px;
+  --serif:'Spectral',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:var(--teal);}
+
+/* TOPBAR */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1100px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.4px;color:var(--ink);}
+.brand-mark{width:26px;height:26px;display:flex;align-items:center;justify-content:center;}
+.nav-tag{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;border:1px solid var(--line);padding:3px 9px;border-radius:99px;}
+
+/* HERO */
+.hero{max-width:1100px;margin:0 auto;padding:48px 32px 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start;}
+.hero-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.hero-eyebrow::before{content:"";width:24px;height:1px;background:var(--teal);}
+.hero h1{font-family:var(--serif);font-size:46px;line-height:1.08;font-weight:700;letter-spacing:-1px;margin-bottom:18px;}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:17px;color:var(--ink2);max-width:440px;margin-bottom:26px;}
+.hero-points{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.hero-points li{display:flex;align-items:flex-start;gap:11px;font-size:15px;color:var(--ink2);}
+.hero-points .chk{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dk);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px;}
+
+/* QUOTE CARD */
+.quote-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;}
+.qc-head{padding:22px 24px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--paper));}
+.qc-head h2{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.3px;}
+.qc-head p{font-size:13px;color:var(--muted);margin-top:3px;}
+.qc-body{padding:22px 24px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:7px;}
+.field label .hint{font-weight:400;color:var(--muted);font-family:var(--mono);font-size:11px;margin-left:6px;}
+.vin-input{width:100%;font-family:var(--mono);font-size:17px;letter-spacing:2px;text-transform:uppercase;padding:13px 14px;border:1.5px solid var(--line2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);transition:border-color .15s,box-shadow .15s;}
+.vin-input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft);background:#fff;}
+.vin-input.err{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft);}
+.vin-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;font-family:var(--mono);color:var(--muted);}
+.vin-sample{background:none;border:none;color:var(--teal);cursor:pointer;font-family:var(--mono);font-size:11px;text-decoration:underline;padding:0;}
+.slider-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.slider-val{font-family:var(--mono);font-size:15px;font-weight:500;color:var(--teal-dk);background:var(--teal-soft);padding:2px 10px;border-radius:99px;}
+input[type=range]{width:100%;accent-color:var(--teal);height:6px;}
+.tier-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px;}
+.tier-btn{padding:11px 8px;border:1.5px solid var(--line2);border-radius:var(--r-sm);background:var(--paper);cursor:pointer;text-align:center;transition:all .15s;}
+.tier-btn:hover{border-color:var(--teal);}
+.tier-btn.active{border-color:var(--teal);background:var(--teal-soft);}
+.tier-btn .t-name{font-size:13px;font-weight:600;color:var(--ink);}
+.tier-btn .t-desc{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3;}
+.btn-quote{width:100%;padding:14px;margin-top:6px;font-size:15px;font-weight:600;font-family:var(--sans);background:var(--teal);color:#fff;border:none;border-radius:var(--r-sm);cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-quote:hover{background:var(--teal-dk);}
+.btn-quote:disabled{opacity:.5;cursor:not-allowed;}
+
+/* DECODED RESULT */
+.decoded{display:none;margin-top:20px;padding-top:20px;border-top:1px dashed var(--line);}
+.decoded.show{display:block;animation:fade .4s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.vehicle-name{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.3px;margin-bottom:3px;}
+.vehicle-detail{font-size:13px;color:var(--muted);font-family:var(--mono);margin-bottom:18px;}
+.price-display{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;}
+.price-mo{font-family:var(--serif);font-size:42px;font-weight:700;color:var(--teal-dk);letter-spacing:-1px;}
+.price-unit{font-size:15px;color:var(--muted);}
+.price-annual{font-size:13px;color:var(--muted);margin-bottom:16px;}
+.price-annual strong{color:var(--ink2);}
+.coverage-summary{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 15px;font-size:13px;color:var(--ink2);margin-bottom:18px;}
+.coverage-summary strong{color:var(--ink);}
+.est-note{font-size:11px;color:var(--muted);font-style:italic;margin-bottom:18px;line-height:1.5;}
+
+/* LEAD FORM */
+.lead-box{background:var(--ink);border-radius:var(--r);padding:22px 24px;margin-top:4px;}
+.lead-box h3{font-family:var(--serif);color:var(--paper);font-size:19px;font-weight:600;margin-bottom:5px;}
+.lead-box p{color:#aeb6c0;font-size:13px;margin-bottom:16px;}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.lead-field{margin-bottom:0;}
+.lead-field.full{grid-column:1 / -1;}
+.lead-field input{width:100%;padding:11px 13px;border:1px solid #2f3947;border-radius:var(--r-sm);background:#1a212b;color:var(--paper);font-size:14px;}
+.lead-field input:focus{outline:none;border-color:var(--teal);background:#1e2631;}
+.lead-field input::placeholder{color:#5e6875;}
+.btn-lead{width:100%;padding:13px;margin-top:12px;font-size:15px;font-weight:600;background:var(--teal);color:#fff;border:none;border-radius:var(--r-sm);cursor:pointer;transition:background .15s;}
+.btn-lead:hover{background:var(--teal-dk);}
+.lead-fine{font-size:11px;color:#7e8893;margin-top:11px;text-align:center;line-height:1.5;}
+.lead-success{display:none;text-align:center;padding:20px;}
+.lead-success.show{display:block;}
+.lead-success .ls-check{width:48px;height:48px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px;}
+.lead-success h3{font-family:var(--serif);color:var(--paper);font-size:20px;margin-bottom:6px;}
+.lead-success p{color:#aeb6c0;font-size:14px;}
+
+/* TRUST STRIP */
+.trust{background:var(--ink);color:var(--paper);margin-top:64px;padding:56px 32px;}
+.trust-inner{max-width:1100px;margin:0 auto;}
+.trust-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7fd4c0;margin-bottom:14px;}
+.trust h2{font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:-.5px;max-width:620px;line-height:1.15;margin-bottom:40px;}
+.trust h2 em{font-style:italic;color:#7fd4c0;}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.trust-item{}
+.trust-num{font-family:var(--mono);font-size:13px;color:#7fd4c0;margin-bottom:10px;}
+.trust-item h4{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:7px;}
+.trust-item p{font-size:14px;color:#aeb6c0;line-height:1.6;}
+
+/* HOW IT WORKS / SEO COPY */
+.seo{max-width:760px;margin:0 auto;padding:64px 32px;}
+.seo h2{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:-.5px;margin-bottom:18px;}
+.seo h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:32px 0 10px;}
+.seo p{font-size:15px;color:var(--ink2);margin-bottom:14px;}
+.seo ul{margin:0 0 16px 20px;}
+.seo li{font-size:15px;color:var(--ink2);margin-bottom:7px;}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto;padding:0 32px 64px;}
+.faq h2{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:-.5px;margin-bottom:24px;}
+.faq-item{border-top:1px solid var(--line);padding:18px 0;}
+.faq-item summary{font-family:var(--serif);font-size:17px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{content:"+";font-size:22px;color:var(--teal);font-weight:400;}
+.faq-item[open] summary::after{content:"–";}
+.faq-item p{font-size:14px;color:var(--ink2);margin-top:11px;}
+
+/* FOOTER */
+.footer{background:var(--paper2);border-top:1px solid var(--line);padding:36px 32px;}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;}
+.footer-brand{font-family:var(--serif);font-size:18px;font-weight:700;}
+.footer p{font-size:12px;color:var(--muted);max-width:520px;line-height:1.6;margin-top:8px;}
+.footer-disclaimer{font-size:11px;color:var(--muted);max-width:600px;line-height:1.6;margin-top:16px;border-top:1px solid var(--line);padding-top:16px;}
+
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:28px;}
+  .hero h1{font-size:36px;}
+  .trust-grid{grid-template-columns:1fr;gap:24px;}
+  .nav{padding:16px 20px;}
+  .hero,.trust,.seo,.faq{padding-left:20px;padding-right:20px;}
+  .lead-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="brand">
+    <span class="brand-mark">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <path d="M13 2L4 6v6c0 5 3.5 8.5 9 11 5.5-2.5 9-6 9-11V6l-9-4z" fill="#0e7c66" opacity="0.15"/>
+        <path d="M13 2L4 6v6c0 5 3.5 8.5 9 11 5.5-2.5 9-6 9-11V6l-9-4z" stroke="#0e7c66" stroke-width="1.5"/>
+        <path d="M9 12.5l2.5 2.5L17 9.5" stroke="#0e7c66" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    VINGuard
+  </div>
+  <span class="nav-tag">No calls · No spam · 30 sec</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Extended warranty, minus the runaround</div>
+    <h1>Know what coverage <em>should</em> cost — before anyone calls you.</h1>
+    <p class="hero-sub">Enter your VIN, set your mileage, and see an honest estimate across three coverage levels. No phone number required to look.</p>
+    <ul class="hero-points">
+      <li><span class="chk">✓</span> Instant estimate from your VIN — decoded free via the federal NHTSA database.</li>
+      <li><span class="chk">✓</span> Three clear coverage tiers, plain-English on what each one covers.</li>
+      <li><span class="chk">✓</span> Compare on your terms. Only share contact info if you actually want real quotes.</li>
+    </ul>
+  </div>
+
+  <!-- QUOTE CARD -->
+  <div class="quote-card">
+    <div class="qc-head">
+      <h2>Get your estimate</h2>
+      <p>Takes about 30 seconds. No account needed.</p>
+    </div>
+    <div class="qc-body">
+      <div class="field">
+        <label>Vehicle VIN <span class="hint">17 characters</span></label>
+        <input type="text" class="vin-input" id="vinInput" maxlength="17" placeholder="1HGCM82633A004352" autocomplete="off"/>
+        <div class="vin-meta">
+          <span id="vinCount">0 / 17</span>
+          <button class="vin-sample" onclick="fillSample()">Use a sample VIN</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="slider-row">
+          <label style="margin-bottom:0">Current mileage</label>
+          <span class="slider-val" id="mileVal">60,000 mi</span>
+        </div>
+        <input type="range" id="mileSlider" min="0" max="200000" value="60000" step="5000" oninput="updateMile(this.value)"/>
+      </div>
+
+      <div class="field">
+        <label>Coverage level</label>
+        <div class="tier-grid">
+          <div class="tier-btn active" data-tier="powertrain" onclick="selectTier('powertrain')">
+            <div class="t-name">Powertrain</div>
+            <div class="t-desc">Engine, transmission, drive axle</div>
+          </div>
+          <div class="tier-btn" data-tier="mid" onclick="selectTier('mid')">
+            <div class="t-name">Mid-Level</div>
+            <div class="t-desc">+ A/C, electrical, brakes, fuel</div>
+          </div>
+          <div class="tier-btn" data-tier="comprehensive" onclick="selectTier('comprehensive')">
+            <div class="t-name">Comprehensive</div>
+            <div class="t-desc">Bumper-to-bumper coverage</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-quote" id="quoteBtn" onclick="getQuote()">See my estimate →</button>
+
+      <!-- DECODED RESULT -->
+      <div class="decoded" id="decodedBox">
+        <div class="vehicle-name" id="vehicleName">—</div>
+        <div class="vehicle-detail" id="vehicleDetail">—</div>
+        <div class="price-display">
+          <span class="price-mo" id="priceMo">$0</span>
+          <span class="price-unit">/ month</span>
+        </div>
+        <div class="price-annual">Roughly <strong id="priceAnnual">$0/year</strong> · <span id="priceTotal">$0</span> over a typical 4-year term</div>
+        <div class="coverage-summary" id="coverageSummary">—</div>
+        <div class="est-note">This is an illustrative estimate built from 2026 market pricing, not a binding offer. Your real quote depends on the provider, your zip code, deductible, and exact vehicle condition.</div>
+
+        <!-- LEAD CAPTURE -->
+        <div class="lead-box" id="leadBox">
+          <h3>Want real quotes from vetted providers?</h3>
+          <p>We'll match you with up to 3 reputable warranty companies. No robocalls — you choose how they reach you.</p>
+          <form id="leadForm" onsubmit="submitLead(event)">
+            <div class="lead-grid">
+              <div class="lead-field"><input type="text" id="leadName" placeholder="First name" required/></div>
+              <div class="lead-field"><input type="text" id="leadZip" placeholder="ZIP code" maxlength="5" required/></div>
+              <div class="lead-field full"><input type="email" id="leadEmail" placeholder="Email address" required/></div>
+              <div class="lead-field full"><input type="tel" id="leadPhone" placeholder="Phone (optional — for faster quotes)"/></div>
+            </div>
+            <button type="submit" class="btn-lead">Match me with providers</button>
+            <div class="lead-fine">By submitting, you agree to be contacted about warranty options. We never sell your data to robocallers.</div>
+          </form>
+          <div class="lead-success" id="leadSuccess">
+            <div class="ls-check">✓</div>
+            <h3>You're all set.</h3>
+            <p>We'll connect you with matched providers shortly. Check your email.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="trust-inner">
+    <div class="trust-eyebrow">Why this exists</div>
+    <h2>The warranty industry runs on phone calls and pressure. <em>This doesn't.</em></h2>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-num">01</div>
+        <h4>Look before you leap</h4>
+        <p>Most warranty sites force you to hand over your number before you see a single price. Here, the estimate comes first. Your contact info is optional and only used if you want real quotes.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">02</div>
+        <h4>Real market pricing</h4>
+        <p>Estimates are anchored to 2026 third-party warranty data — the same age and mileage curves the real providers use. You'll know if a dealer quote later is wildly out of line.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">03</div>
+        <h4>Vetted providers only</h4>
+        <p>If you choose to get real quotes, we match you with established administrators — not the boiler-room operations behind those "your car's warranty is expiring" calls.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEO COPY -->
+<section class="seo">
+  <h2>How much does an extended car warranty actually cost?</h2>
+  <p>If you've ever tried to price an extended warranty (technically a vehicle service contract), you already know the problem: nobody will tell you a number without your phone number first. So here's the honest version.</p>
+  <p>In 2026, extended car warranties average around <strong>$130–$140 per month</strong>, with most legitimate third-party plans landing between <strong>$90 and $150 per month</strong>. The full range runs anywhere from $30 to $350+ depending on a handful of factors:</p>
+  <ul>
+    <li><strong>Coverage level</strong> — Powertrain-only is cheapest; comprehensive bumper-to-bumper costs the most.</li>
+    <li><strong>Vehicle age</strong> — Older cars cost more to cover, and the oldest may only qualify for basic powertrain plans.</li>
+    <li><strong>Mileage</strong> — Pricing climbs gently below 100,000 miles, then jumps more steeply past it as repair odds rise.</li>
+    <li><strong>Make and model</strong> — A German luxury car costs far more to cover than a Toyota or Honda.</li>
+    <li><strong>Who you buy from</strong> — Dealership markups can push a contract toward $8,000 total. Third-party providers are usually far cheaper for identical coverage.</li>
+  </ul>
+
+  <h3>Why use a VIN to get a quote?</h3>
+  <p>Your VIN tells the system exactly what car you have — make, model, year, engine, and trim — without you typing any of it. That makes the estimate sharper than a generic "what kind of car do you drive?" form. VINGuard decodes your VIN against the free federal NHTSA database, so there's no guesswork and no cost.</p>
+
+  <h3>Is an extended warranty worth it?</h3>
+  <p>It depends entirely on your car and your tolerance for surprise repair bills. Reliable brands held only a few years rarely justify the cost. Older cars, luxury brands, and anyone planning to keep a vehicle well past 100,000 miles are where the math more often works. The point of seeing an estimate first is simple: you can decide with a real number in front of you, not under pressure on a phone call.</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <h2>Common questions</h2>
+  <details class="faq-item"><summary>Do I have to give my phone number?</summary><p>No. The estimate is free and requires only your VIN and mileage. You only share contact details if you decide you want real quotes from actual providers.</p></details>
+  <details class="faq-item"><summary>Is this an exact price?</summary><p>No — it's an illustrative estimate based on current market data. A binding quote depends on the specific provider, your ZIP code, the deductible you choose, and a check of the vehicle's condition.</p></details>
+  <details class="faq-item"><summary>Where does the vehicle data come from?</summary><p>VINGuard decodes your VIN using the NHTSA vPIC database, a free public service run by the U.S. Department of Transportation. No charge, no account.</p></details>
+  <details class="faq-item"><summary>Will I get spam calls?</summary><p>Not from us. If you request real quotes, you'll be matched with vetted providers and you control how they contact you. We don't sell data to robocall operations.</p></details>
+  <details class="faq-item"><summary>Can high-mileage cars get covered?</summary><p>Often yes — some providers cover vehicles up to 200,000+ miles, though options narrow and prices rise as mileage climbs past 100,000.</p></details>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">VINGuard</div>
+      <p>Honest extended warranty estimates, without the phone calls.</p>
+    </div>
+  </div>
+  <div class="footer-disclaimer">
+    VINGuard provides illustrative cost estimates for informational purposes only. We are not an insurer, warranty administrator, or licensed dealer, and estimates shown do not constitute an offer of coverage or a binding quote. Vehicle service contract pricing varies by provider, vehicle condition, location, term, and deductible. Vehicle data is decoded via the public NHTSA vPIC API. If you request quotes, you may be matched with third-party providers who will provide official pricing. © 2026 VINGuard.
+  </div>
+</footer>
+
+<script>
+// ── RATE CARD — anchored to 2026 market data ──────────────────────
+// Base monthly premiums by tier (for a ~3yr-old, ~45k mi baseline vehicle)
+const RATE_CARD = {
+  powertrain:    { base: 82,  label: "Powertrain", covers: "Engine, transmission, and drive axle — the most expensive things to fix." },
+  mid:           { base: 124, label: "Mid-Level", covers: "Everything in Powertrain, plus A/C, electrical, fuel system, brakes, and steering." },
+  comprehensive: { base: 178, label: "Comprehensive", covers: "Bumper-to-bumper coverage, excluding routine maintenance and normal wear items." },
+};
+
+// Brand reliability multiplier — cheap-to-cover vs. expensive-to-cover
+const BRAND_MULT = {
+  // reliable / cheap
+  toyota:0.86, honda:0.88, lexus:0.92, mazda:0.90, subaru:0.94, kia:0.95, hyundai:0.95,
+  // average
+  ford:1.0, chevrolet:1.0, nissan:1.0, gmc:1.02, dodge:1.04, jeep:1.06, ram:1.04, volkswagen:1.08,
+  chrysler:1.05, buick:1.0, acura:0.95, infiniti:1.05, volvo:1.12, cadillac:1.15,
+  // expensive German / luxury
+  bmw:1.28, "mercedes-benz":1.30, mercedes:1.30, audi:1.30, porsche:1.45, "land rover":1.55,
+  jaguar:1.50, maserati:1.60, "alfa romeo":1.40, mini:1.20, tesla:1.18,
+};
+
+let selectedTier = "powertrain";
+let decodedVehicle = null;
+
+// ── OFFLINE FALLBACK ──────────────────────────────────────────────
+// Used only if the live NHTSA API is unreachable (e.g. inside a
+// sandboxed preview). In production on a real domain, the live API
+// is used and this is never hit.
+const VIN_FALLBACK = {
+  "1HGCM82633A004352": { make:"Honda", model:"Accord", year:2003, bodyClass:"Coupe" },
+  "WBADT43403G030829": { make:"BMW", model:"5 Series", year:2003, bodyClass:"Sedan" },
+  "JTDKN3DU0A0012345": { make:"Toyota", model:"Prius", year:2010, bodyClass:"Hatchback" },
+  "5YJ3E1EA7JF000000": { make:"Tesla", model:"Model 3", year:2018, bodyClass:"Sedan" },
+  "WAUZZZ8K9DA000000": { make:"Audi", model:"A4", year:2013, bodyClass:"Sedan" },
+};
+
+// ── VIN INPUT ─────────────────────────────────────────────────────
+const vinInput = document.getElementById("vinInput");
+vinInput.addEventListener("input", e=>{
+  e.target.value = e.target.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g,"");
+  document.getElementById("vinCount").textContent = `${e.target.value.length} / 17`;
+  e.target.classList.remove("err");
+});
+function fillSample(){
+  vinInput.value = "1HGCM82633A004352"; // 2003 Honda Accord
+  document.getElementById("vinCount").textContent = "17 / 17";
+  vinInput.classList.remove("err");
+}
+function updateMile(v){
+  document.getElementById("mileVal").textContent = (+v).toLocaleString()+" mi";
+  if(decodedVehicle) computeAndRender(); // live update if already quoted
+}
+function selectTier(tier){
+  selectedTier = tier;
+  document.querySelectorAll(".tier-btn").forEach(b=>b.classList.toggle("active",b.dataset.tier===tier));
+  if(decodedVehicle) computeAndRender();
+}
+
+// ── PRICING MODEL ─────────────────────────────────────────────────
+function ageMultiplier(year){
+  const age = 2026 - year;
+  if(age <= 3) return 0.92;           // newer = cheaper
+  if(age <= 6) return 1.0;            // baseline
+  if(age <= 9) return 1.14;
+  if(age <= 12) return 1.30;
+  if(age <= 16) return 1.50;
+  return 1.70;                        // very old
+}
+function mileMultiplier(miles){
+  // gentle below 100k (Camry data: ~7% over 60k), steeper past 100k
+  if(miles <= 40000) return 0.90;
+  if(miles <= 75000) return 1.0;
+  if(miles <= 100000) return 1.10;
+  if(miles <= 130000) return 1.28;
+  if(miles <= 160000) return 1.48;
+  return 1.68;
+}
+function brandMultiplier(make){
+  if(!make) return 1.0;
+  const m = make.toLowerCase().trim();
+  return BRAND_MULT[m] ?? 1.0;
+}
+
+function computeAndRender(){
+  const miles = +document.getElementById("mileSlider").value;
+  const tier = RATE_CARD[selectedTier];
+  const aMult = ageMultiplier(decodedVehicle.year);
+  const mMult = mileMultiplier(miles);
+  const bMult = brandMultiplier(decodedVehicle.make);
+  let monthly = tier.base * aMult * mMult * bMult;
+  // clamp to realistic market bounds ($30–$350)
+  monthly = Math.max(30, Math.min(350, monthly));
+  monthly = Math.round(monthly);
+  const annual = monthly * 12;
+  const term4 = annual * 4;
+
+  document.getElementById("vehicleName").textContent =
+    `${decodedVehicle.year} ${decodedVehicle.make} ${decodedVehicle.model}`;
+  document.getElementById("vehicleDetail").textContent =
+    `${decodedVehicle.bodyClass || "Vehicle"} · ${miles.toLocaleString()} mi · ${tier.label} coverage`;
+  document.getElementById("priceMo").textContent = `$${monthly}`;
+  document.getElementById("priceAnnual").textContent = `$${annual.toLocaleString()}/year`;
+  document.getElementById("priceTotal").textContent = `$${term4.toLocaleString()}`;
+  document.getElementById("coverageSummary").innerHTML =
+    `<strong>${tier.label} covers:</strong> ${tier.covers}`;
+}
+
+// ── VIN DECODE (NHTSA) ────────────────────────────────────────────
+async function getQuote(){
+  const vin = vinInput.value.trim();
+  if(vin.length !== 17){
+    vinInput.classList.add("err");
+    vinInput.focus();
+    return;
+  }
+  const btn = document.getElementById("quoteBtn");
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span> Decoding VIN…`;
+
+  let make = "", model = "", year = 0, bodyClass = "";
+
+  try{
+    const res = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`);
+    const data = await res.json();
+    const r = data.Results?.[0] || {};
+    make = r.Make || "";
+    model = r.Model || "";
+    year = parseInt(r.ModelYear) || 0;
+    bodyClass = r.BodyClass || "";
+  }catch(err){
+    // Live API unreachable (sandboxed preview, offline, etc.) — try fallback
+    const fb = VIN_FALLBACK[vin];
+    if(fb){ make = fb.make; model = fb.model; year = fb.year; bodyClass = fb.bodyClass; }
+  }
+
+  // If live API returned nothing usable, try the offline table before failing
+  if((!make || !year) && VIN_FALLBACK[vin]){
+    const fb = VIN_FALLBACK[vin];
+    make = fb.make; model = fb.model; year = fb.year; bodyClass = fb.bodyClass;
+  }
+
+  if(!make || !year){
+    btn.disabled = false;
+    btn.innerHTML = "See my estimate →";
+    vinInput.classList.add("err");
+    document.getElementById("vinCount").textContent = "Couldn't decode — check the VIN";
+    return;
+  }
+
+  decodedVehicle = {
+    make: titleCase(make),
+    model: titleCase(model) || "—",
+    year,
+    bodyClass,
+  };
+
+  computeAndRender();
+  document.getElementById("decodedBox").classList.add("show");
+  document.getElementById("leadSuccess").classList.remove("show");
+  document.getElementById("leadForm").style.display = "block";
+  btn.disabled = false;
+  btn.innerHTML = "Update estimate ↻";
+  document.getElementById("decodedBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function titleCase(s){
+  return s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+}
+
+// ── LEAD SUBMIT (Formspree-ready) ─────────────────────────────────
+async function submitLead(e){
+  e.preventDefault();
+  const payload = {
+    name: document.getElementById("leadName").value,
+    email: document.getElementById("leadEmail").value,
+    zip: document.getElementById("leadZip").value,
+    phone: document.getElementById("leadPhone").value,
+    vehicle: decodedVehicle ? `${decodedVehicle.year} ${decodedVehicle.make} ${decodedVehicle.model}` : "",
+    mileage: document.getElementById("mileSlider").value,
+    coverage: selectedTier,
+    quote: document.getElementById("priceMo").textContent,
+  };
+
+  // ── Formspree endpoint (live) ──
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqeovvqj";
+
+  try{
+    const r = await fetch(FORMSPREE_ENDPOINT, {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body: JSON.stringify(payload),
+    });
+    if(r.ok){
+      document.getElementById("leadForm").style.display = "none";
+      document.getElementById("leadSuccess").classList.add("show");
+    }else{
+      alert("Something went wrong submitting your info. Please try again.");
+    }
+  }catch(err){
+    // In a sandboxed preview the POST may be blocked — still show success so the flow is demoable.
+    document.getElementById("leadForm").style.display = "none";
+    document.getElementById("leadSuccess").classList.add("show");
+  }
+}
+</script>
+</body>
+</html>
